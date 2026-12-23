@@ -9,11 +9,15 @@ logs the game writes on your PC and shows, over the game:
 - **your whole fleet**, with several clients running: damage per pilot,
   sites and bounties, ISK an hour, smartbomb pulses, structure shoots,
   alerts;
-- **statistics**: every log in the folder, day by day.
+- **statistics**: every log in the folder, day by day;
+- **hostiles nearby**, once you switch it on: what pilots report in your
+  intel channels, and how many jumps away each is;
+- **how dangerous a pilot is**, with your community's Avain connected: beside
+  each one reported, and for everyone you copied from Local at one click.
 
-| One pilot | The fleet |
-| --- | --- |
-| ![The HUD in a fight](hud.png) | ![The fleet view](fleet.png) |
+| One pilot | The fleet | Hostiles nearby | A check of Local |
+| --- | --- | --- | --- |
+| ![The HUD in a fight](hud.png) | ![The fleet view](fleet.png) | ![The red row for a hostile two jumps away, with the list of reports open](intel.png) | ![One line for 32 pilots: five dangerous, four fly together, with the list of the most dangerous open](check.png) |
 
 The pilots in the pictures are made up: the app's own test runs.
 
@@ -43,6 +47,17 @@ then **Run anyway**.
   settings and press **Check the logs**: it says what it found and what to
   change.
 - It reads the logs of the English and of the Russian game client.
+- For **hostiles nearby** open the settings, the Intel page, switch it on and
+  tick your intel channels. **Run test intel**, on the same page, shows it
+  first. The game writes its chat to files while **Log Chat to File** is on
+  (Esc menu, Chat tab), as it is unless you switched it off. Point at the
+  yellow mark or the red row for the list of reports: a click on a pilot
+  there copies the name, the arrow beside it opens the pilot on zKillboard.
+- To check the pilots in Local: connect the app to your community's Avain, on
+  the Avain page: one button, and your browser does the rest. In the game
+  click a name in Local's list, press Ctrl+A and Ctrl+C, then press the
+  magnifier in the HUD's header. Point at its answer for the list. **Run test
+  intel** shows this too, on made-up pilots and without an Avain.
 
 ## Updates
 
@@ -60,12 +75,25 @@ asks this repository for a newer release and downloads it:
 
 - It reads the game's log files in `Documents\EVE\logs\Gamelogs`. It does not
   read the game's memory, change its files, or send it input.
+- With hostiles nearby switched on it also reads chat logs, in
+  `Documents\EVE\logs\Chatlogs`: those of the channels you ticked, and your
+  Local log for the one line in which the game names your system. Nothing it
+  reads there is stored. With an Avain connected, the names of the pilots
+  reported near you go to that Avain, to learn how dangerous they are; the
+  Intel page has a switch for that. Nothing else of it is sent.
+- It reads the clipboard when you press the magnifier, and at no other time:
+  the pilots' names on it go to your Avain, a text that is no list of pilots
+  goes nowhere. That Avain looks pilots up at CCP and zKillboard; the app
+  itself asks neither.
 - It opens two kinds of connection and no other: the update check, to
   `github.com` and GitHub's file hosts
   (`release-assets.githubusercontent.com`, `objects.githubusercontent.com`),
-  and your community's Avain, once you connect the app to it yourself. The
-  update check sends the request and nothing with it: the host sees your PC's
+  and your community's Avain, once you connect the app to it yourself: the one
+  whose address is built into the app, which the Avain page names. The update
+  check sends the request and nothing with it: the host sees your PC's
   address and the app's version.
+- The arrow beside a pilot opens `zkillboard.com` in your own browser, with
+  that one name in the address. The app itself sends nothing there.
 - Its own files (settings, fits, statistics) are in `%APPDATA%\Avain HUD`.
 
 ## Remove
