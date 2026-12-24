@@ -44,9 +44,10 @@ read the game's memory, change its files, or send it input.
 - With hostiles nearby switched on it also reads chat logs, in
   `Documents\EVE\logs\Chatlogs`: those of the channels you ticked, and your
   Local log for the one line in which the game names your system. Nothing it
-  reads there is stored. With an Avain connected, the names of the pilots
-  reported near you go to that Avain, to learn how dangerous they are; the
-  Intel page has a switch for that. Nothing else of it is sent.
+  reads there is stored; the settings keep the names of the channels you tick
+  and of the pilots you untick. With an Avain connected, the names of the
+  pilots reported near you go to that Avain, to learn how dangerous they are;
+  the Intel page has a switch for that. Nothing else of it is sent.
 - It reads the clipboard when you press the magnifier, and at no other time:
   the pilots' names on it go to your Avain, a text that is no list of pilots
   goes nowhere. That Avain looks pilots up at CCP and zKillboard; the app
@@ -100,6 +101,9 @@ then **Run anyway**.
   (Esc menu, Chat tab), as it is unless you switched it off. Point at the
   yellow mark or the red row for the list of reports: a click on a pilot
   there copies the name, the arrow beside it opens the pilot on zKillboard.
+- One of your pilots travels while the others farm? Untick that one under
+  **Your pilots**, on the Intel page: hostiles near only that pilot raise no
+  alert then, until you tick the pilot again.
 - To check the pilots in Local: connect the app to your community's Avain, on
   the Avain page: one button, and your browser does the rest. In the game
   click a name in Local's list, press Ctrl+A and Ctrl+C, then press the
