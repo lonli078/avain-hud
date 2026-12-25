@@ -3,8 +3,10 @@
 </p>
 
 <p align="center">
-<a href="../../releases/latest"><img src="pictures/download.png" width="330" alt="Download for Windows"></a><br>
-<sub>Windows 10 and 11, 64-bit · no administrator rights · updates itself, never mid-fight</sub>
+<a href="../../releases/latest"><img src="pictures/download.png" width="330" alt="Download for Windows"></a>
+<a href="../../releases/latest"><img src="pictures/download-mac.png" width="278" alt="Download for Mac"></a><br>
+<sub>Windows 10 and 11, 64-bit · no administrator rights · updates itself, never mid-fight</sub><br>
+<sub>macOS 13 or newer · Apple silicon and Intel · macOS stops it the first time: <a href="#on-a-mac"><b>how to open it</b></a></sub>
 </p>
 
 <p align="center">
@@ -24,14 +26,80 @@ game client.
 
 ## Three steps
 
-1. **Download it and run it.** The button opens the newest release: the file
-   to take is `Avain-HUD-Setup-<version>.exe`. It is not signed, so Windows
-   says "Windows protected your PC": press **More info**, then **Run anyway**.
+1. **Download it and run it.** The buttons open the newest release. For Windows
+   take `Avain-HUD-Setup-<version>.exe`. It is not signed, so Windows says
+   "Windows protected your PC": press **More info**, then **Run anyway**. For a
+   Mac take `Avain-HUD-<version>.dmg`: [On a Mac](#on-a-mac) shows the way,
+   step by step.
 2. **Drag the HUD where you want it, then lock it.** A locked HUD lets every
    click through to the game. EVE must run in a window, not in exclusive
    fullscreen.
-3. **Undock.** Or press **Run a test fight** in the tray menu first and watch
-   every block move from the station.
+3. **Undock.** Or press **Run a test fight** in the tray menu first (on a Mac,
+   the menu bar) and watch every block move from the station.
+
+## On a Mac
+
+One file for Apple silicon and Intel, for macOS 13 or newer.
+
+1. **Download it.** Open the [newest release](../../releases/latest) and take
+   `Avain-HUD-<version>.dmg`.
+2. **Install it.** Open the file, and in the window that appears drag
+   **Avain HUD** onto **Applications**.
+3. **Open it: macOS stops it once.** Start Avain HUD from Applications. The app
+   has no certificate from Apple, so macOS says "Avain HUD" Not Opened. Press
+   **Done**. Not the blue button, **Move to Trash**: that throws the app away.
+4. **Let it through.** Open System Settings, **Privacy & Security**, scroll
+   down to "Avain HUD" was blocked, and press **Open Anyway**. macOS asks once
+   more, and for your password or fingerprint. The button stays for about an
+   hour: if it is gone, start the app again.
+5. **Let it read the game's logs.** When macOS asks whether Avain HUD may use
+   your **Documents** folder, allow it. The game keeps its logs there, in
+   `Documents/EVE/logs`, and without them the HUD reads nothing.
+
+The app lives in the menu bar at the top of the screen, not in the Dock: a
+click on its mark there opens the menu. No mark to be seen? A full menu bar
+hides some. Open Avain HUD from Applications once more, and its settings
+window opens.
+
+<details>
+<summary><b>A new version on a Mac</b></summary>
+
+The app looks for a new version at the same times as on Windows, and says on
+the About page and in its menu that it is out. It cannot replace itself without
+a certificate from Apple, so you put the new one in:
+
+1. Press **Open the release page** on the About page, and download the new
+   `.dmg`.
+2. Quit the app: **Quit Avain HUD** in its menu.
+3. Open the file, drag **Avain HUD** onto **Applications**, and replace the old
+   one.
+4. Open it. To macOS it is a new app: it is stopped once more, and asks about
+   the Documents folder again. If you connected it to an Avain, macOS asks
+   about the keychain too, where the key to that connection is kept.
+
+Your settings, fits and statistics stay.
+
+</details>
+
+<details>
+<summary><b>If the HUD reads nothing on a Mac</b></summary>
+
+- Open the settings and press **Check the logs**: it says what it found and
+  what to change.
+- Did you not allow the Documents folder? In System Settings, **Privacy &
+  Security**, **Files & Folders**, switch it on for Avain HUD. Then quit the
+  app and open it again.
+
+</details>
+
+<details>
+<summary><b>Remove it from a Mac</b></summary>
+
+Quit the app and drag it from Applications to the Trash. Your settings, fits
+and statistics stay in `~/Library/Application Support/Avain HUD` until you
+delete that folder.
+
+</details>
 
 ## What it does and does not do
 
@@ -61,12 +129,13 @@ read the game's memory, change its files, or send it input.
   address and the app's version.
 - The arrow beside a pilot opens `zkillboard.com` in your own browser, with
   that one name in the address. The app itself sends nothing there.
-- Its own files (settings, fits, statistics) are in `%APPDATA%\Avain HUD`.
+- Its own files (settings, fits, statistics) are in `%APPDATA%\Avain HUD`, on
+  a Mac in `~/Library/Application Support/Avain HUD`.
 
 </details>
 
 <details>
-<summary><b>Install, in full</b></summary>
+<summary><b>Install on Windows, in full</b></summary>
 
 1. Open the [newest release](../../releases/latest) and download
    `Avain-HUD-Setup-<version>.exe`.
@@ -89,8 +158,9 @@ then **Run anyway**.
   the padlock locks it, and a locked HUD lets every click through to the game.
 - EVE must run in a window (fixed window or windowed), not exclusive
   fullscreen: nothing can draw over that.
-- The tray icon has **Run a test fight** and **Run a test fleet**: scripted
-  runs that show every block without undocking.
+- The tray icon, on a Mac the mark in the menu bar, has **Run a test fight**
+  and **Run a test fleet**: scripted runs that show every block without
+  undocking.
 - If the HUD stays on **Waiting for combat** while you fight, open the
   settings and press **Check the logs**: it says what it found and what to
   change.
@@ -106,8 +176,9 @@ then **Run anyway**.
   alert then, until you tick the pilot again.
 - To check the pilots in Local: connect the app to your community's Avain, on
   the Avain page: one button, and your browser does the rest. In the game
-  click a name in Local's list, press Ctrl+A and Ctrl+C, then press the
-  magnifier in the HUD's header. Point at its answer for the list. **Run test
+  click a name in Local's list, select all and copy (Ctrl+A and Ctrl+C on
+  Windows), then press the magnifier in the HUD's header. Point at its answer
+  for the list. **Run test
   intel** shows this too, on made-up pilots and without an Avain.
 
 </details>
@@ -115,8 +186,8 @@ then **Run anyway**.
 <details>
 <summary><b>How it updates</b></summary>
 
-The app updates itself. At each start, and every six hours while it runs, it
-asks this repository for a newer release and downloads it:
+On Windows the app updates itself. At each start, and every six hours while it
+runs, it asks this repository for a newer release and downloads it:
 
 - a version found at start goes in at once, with a restart of about ten
   seconds, unless a fight is on or the settings window is open;
@@ -125,10 +196,12 @@ asks this repository for a newer release and downloads it:
 
 **Update by itself**, on the About page, switches all of it off.
 
+On a Mac you put a new version in yourself: see [On a Mac](#on-a-mac).
+
 </details>
 
 <details>
-<summary><b>Remove it</b></summary>
+<summary><b>Remove it from Windows</b></summary>
 
 **Installed apps** in Windows' settings takes the program and its shortcuts.
 Your settings, fits and statistics stay in `%APPDATA%\Avain HUD` until you
