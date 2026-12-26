@@ -11,18 +11,19 @@
 
 <p align="center">
 <img src="pictures/hitting.png" width="407" alt="Are you hitting? One word for every weapon as you fire, Hitting or Partly, and the last five hits.">
-<img src="pictures/near.png" width="407" alt="Who's near? Your intel channels, counted in jumps: a hostile two jumps out, with the list of reports open.">
+<img src="pictures/near.png" width="407" alt="Who's near? Intel reports and kills, counted in jumps: a hostile two jumps out, with the list open.">
 <img src="pictures/local.png" width="407" alt="Who's in Local? One line for 32 pilots, five dangerous and four who fly together, with the list of the most dangerous open.">
 <img src="pictures/fleet.png" width="407" alt="How is everyone doing? Four pilots on one HUD, with the damage of each.">
 <img src="pictures/isk.png" width="407" alt="What does it pay? Bounties of the site and the session and ISK an hour, with its wallet and ESS parts.">
 <img src="pictures/capacitor.png" width="407" alt="How long do you last? Neutralizers against your recharge, from full to empty in 1:06.">
 </p>
 
-*Who's near* starts once you tick your intel channels. *Who's in Local*, and
-the danger figure beside a pilot, need your community's Avain. *How long do
-you last* needs your fit, pasted once. Also on board: alerts with a sound, a
-recap of every fight, a calendar of every month, the English and the Russian
-game client.
+*Who's near* starts once you tick your intel channels. With your community's
+Avain it also shows the latest kills near you, and needs no channel for them.
+*Who's in Local*, and the danger figure beside a pilot, need that Avain too.
+*How long do you last* needs your fit, pasted once. Also on board: alerts with
+a sound, a recap of every fight, a calendar of every month, the English and
+the Russian game client.
 
 ## Three steps
 
@@ -116,6 +117,16 @@ read the game's memory, change its files, or send it input.
   and of the pilots you untick. With an Avain connected, the names of the
   pilots reported near you go to that Avain, to learn how dangerous they are;
   the Intel page has a switch for that. Nothing else of it is sent.
+- With hostiles nearby switched on and an Avain connected, it also asks that
+  Avain every 30 seconds for the newest kills of the whole game, and works out
+  on your PC which of them are near. The question says how many minutes back to
+  look and nothing of your pilots or where they are. The names of the pilots
+  who made a kill near you then go to that Avain too, by the same switch as
+  those of reported pilots. The Intel page has a switch for the kills.
+- As long as the kills are switched on and an Avain is connected, it also asks
+  Windows which of the game's windows are open and reads the pilots' names in
+  their titles: a pilot whose client is closed raises no alarm. Those names go
+  nowhere. On a Mac it asks whether the game is running.
 - It reads the clipboard when you press the magnifier, and at no other time:
   the pilots' names on it go to your Avain, a text that is no list of pilots
   goes nowhere. That Avain looks pilots up at CCP and zKillboard; the app
@@ -128,7 +139,8 @@ read the game's memory, change its files, or send it input.
   check sends the request and nothing with it: the host sees your PC's
   address and the app's version.
 - The arrow beside a pilot opens `zkillboard.com` in your own browser, with
-  that one name in the address. The app itself sends nothing there.
+  that one name in the address, and a click on a ship that died opens that kill
+  there. The app itself sends nothing there.
 - Its own files (settings, fits, statistics) are in `%APPDATA%\Avain HUD`, on
   a Mac in `~/Library/Application Support/Avain HUD`.
 
@@ -171,6 +183,14 @@ then **Run anyway**.
   (Esc menu, Chat tab), as it is unless you switched it off. Point at the
   yellow mark or the red row for the list of reports: a click on a pilot
   there copies the name, the arrow beside it opens the pilot on zKillboard.
+- **Kills nearby** stand in the same list, each with a skull: what died, who
+  lost it and who did it. They need no channel, only the app connected to your
+  community's Avain, on the Avain page, and hostiles nearby switched on. They
+  come some minutes late, as zKillboard gets them. A click on the ship that
+  died opens that kill on zKillboard.
+- An Avain that sends them adds whom each pilot flies for: at the right of a
+  line in that list, the tickers of the corporation and the alliance. Point at
+  a pilot for the full names.
 - One of your pilots travels while the others farm? Untick that one under
   **Your pilots**, on the Intel page: hostiles near only that pilot raise no
   alert then, until you tick the pilot again.
